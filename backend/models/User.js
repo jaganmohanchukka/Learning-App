@@ -40,6 +40,10 @@ const userSchema = new mongoose.Schema({
         enum: ["student", "instructor", "admin"],
         default: "student" ,
     },
+    refreshTokens: { 
+        type: [String],
+        default: []
+    },
 
 
 },

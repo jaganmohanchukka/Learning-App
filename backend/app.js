@@ -1,12 +1,14 @@
 import express from 'express';
 import mongoose from 'mongoose';
 import dotenv from 'dotenv';
-import bodyparser from 'body-parser'
+import cookieParser from 'cookie-parser';
 import cors from 'cors';
 import userrouter from './routes/userroutes.js'
 import courserouter from './routes/courseroutes.js'
 import authrouter from './routes/authroutes.js'
-import bcrypt  from 'bcrypt'
+
+
+
 
 dotenv.config()
 const port =process.env.PORT || 3000;
@@ -18,7 +20,13 @@ mongoose.connect(process.env.MONGO_URL)
 }).catch((err)=>{
     console.log("connerction error ",err);
 })
-app.use(bodyparser.json());
+cors({
+    origin: "http://localhost:3000",
+    credentials: true
+})
+app.use(express.json())
+app.use(cookieParser())
+
 app.use('/api/users', userrouter);
 app.use('/api/courses', courserouter);
 app.use('/api/auth', authrouter);
